@@ -1,4 +1,4 @@
-# 📱 TelaLogin
+# 📱 Student Registration
 
 A Flutter application focused on **user authentication and student management**, developed as a practical project to explore mobile application development, interface design, form validation, and application structure using **Flutter and Dart**.
 

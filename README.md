@@ -271,7 +271,7 @@ See the [LICENSE](LICENSE) file for more information.
 
 ## 👩‍💻 Author
 
-**YOUR NAME**
+**Maria Rita**
 
 Aspiring Software Developer focused on learning and building applications with **Flutter, Dart, and other software development technologies**.
 

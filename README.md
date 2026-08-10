@@ -79,7 +79,7 @@ If any required component is missing, Flutter Doctor will provide information ab
 Clone the project using Git:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/teladelogin.git
+git clone https://github.com/mritaamaral/teladelogin.git
 ```
 
 Then navigate to the project directory:

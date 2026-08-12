@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:teladelogin/pages/customizacaoSnackBar.dart';
 import 'package:teladelogin/pages/homepage.dart';
+import 'package:teladelogin/pages/tela_cadastro_usuario.dart';
+import 'package:teladelogin/pages/teladecadastro.dart';
 import 'package:teladelogin/conexao_banco/auth_service.dart';
 
 class TelaLogin extends StatefulWidget {
@@ -45,11 +47,11 @@ class _TelaLoginState extends State<TelaLogin> {
           ),
         );
       } else {
-        CustomSnackBar.error(context, 'Usuário ou senha inválidos.');
+        CustomSnackBar.error(context, 'Usuário ou senha incorretos.');
       }
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
-      CustomSnackBar.error(context, 'Erro ao conectar ao banco de dados.');
+      CustomSnackBar.error(context, 'Erro ao realizar login: $e');
     } finally {
       if (mounted) {
         setState(() {
@@ -78,62 +80,22 @@ class _TelaLoginState extends State<TelaLogin> {
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.all(40),
+            padding: const EdgeInsets.all(30),
             child: Form(
               key: formKey,
               child: Center(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const Text(
-                      'Realize seu login',
-                      style: TextStyle(
-                        fontSize: 28.8,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.lightBlue,
-                      ),
-                    ),
+                    const SizedBox(height: 40),
 
-                    const SizedBox(height: 24),
-
-                    const Icon(
-                      Icons.account_circle_rounded,
-                      size: 150,
-                      color: Colors.lightBlue,
-                    ),
-
-                    const SizedBox(height: 24),
-
+                    // Campo de Usuário
                     TextFormField(
                       controller: usuarioController,
-                      onChanged: (_) {
-                        setState(() {});
-                      },
                       decoration: InputDecoration(
-                        focusColor: Colors.lightBlue,
-                        hoverColor: Colors.lightBlue,
                         labelText: 'Usuário',
-                        hintText: 'Digite o nome de usuário',
-                        hintStyle: const TextStyle(fontSize: 15),
-                        labelStyle: const TextStyle(color: Colors.grey, fontSize: 15),
-                        floatingLabelStyle: TextStyle(
-                          color: WidgetStateColor.resolveWith((states) {
-                            if (states.contains(WidgetState.disabled)) {
-                              return Colors.grey;
-                            }
-                            if (states.contains(WidgetState.focused)) {
-                              return Colors.lightBlue;
-                            }
-                            return Colors.grey;
-                          }),
-                        ),
-                        prefixIcon: const Icon(Icons.supervisor_account_rounded),
-                        prefixIconColor: WidgetStateColor.resolveWith((states) {
-                          if (states.contains(WidgetState.focused)) {
-                            return Colors.lightBlue;
-                          }
-                          return Colors.grey;
-                        }),
+                        hintText: 'Digite seu usuário',
+                        prefixIcon: const Icon(Icons.person),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: const BorderSide(color: Colors.lightBlue, width: 2.0),
@@ -151,8 +113,8 @@ class _TelaLoginState extends State<TelaLogin> {
                         ),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'O nome de usuário é obrigatório.';
+                        if (value == null || value.trim().isEmpty) {
+                          return 'O usuário é obrigatório.';
                         }
                         return null;
                       },
@@ -160,36 +122,14 @@ class _TelaLoginState extends State<TelaLogin> {
 
                     const SizedBox(height: 20),
 
+                    // Campo de Senha
                     TextFormField(
-                      obscureText: true,
                       controller: senhaController,
-                      onChanged: (_) {
-                        setState(() {});
-                      },
+                      obscureText: true,
                       decoration: InputDecoration(
-                        focusColor: Colors.lightBlue,
-                        hoverColor: Colors.lightBlue,
                         labelText: 'Senha',
-                        hintText: 'Digite a senha',
-                        labelStyle: const TextStyle(color: Colors.grey, fontSize: 15),
-                        floatingLabelStyle: TextStyle(
-                          color: WidgetStateColor.resolveWith((states) {
-                            if (states.contains(WidgetState.disabled)) {
-                              return Colors.grey;
-                            }
-                            if (states.contains(WidgetState.focused)) {
-                              return Colors.lightBlue;
-                            }
-                            return Colors.grey;
-                          }),
-                        ),
+                        hintText: 'Digite sua senha',
                         prefixIcon: const Icon(Icons.lock),
-                        prefixIconColor: WidgetStateColor.resolveWith((states) {
-                          if (states.contains(WidgetState.focused)) {
-                            return Colors.lightBlue;
-                          }
-                          return Colors.grey;
-                        }),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: const BorderSide(color: Colors.lightBlue, width: 2.0),
@@ -216,6 +156,7 @@ class _TelaLoginState extends State<TelaLogin> {
 
                     const SizedBox(height: 26),
 
+                    // Botão Entrar
                     SizedBox(
                       width: 200,
                       height: 50,
@@ -246,6 +187,43 @@ class _TelaLoginState extends State<TelaLogin> {
                           ),
                         ),
                       ),
+                    ),
+
+                    const SizedBox(height: 15),
+
+                    // Botão de Cadastrar-se com Ícone
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          'Não tem uma conta?',
+                          style: TextStyle(color: Colors.grey, fontSize: 15),
+                        ),
+                        // No botão de "Cadastre-se":
+                        TextButton.icon(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const TelaCadastroUsuario(), // <--- CHAMA A TELA DE USUÁRIO
+                              ),
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.person_add,
+                            size: 18,
+                            color: Colors.lightBlue,
+                          ),
+                          label: const Text(
+                            'Cadastre-se',
+                            style: TextStyle(
+                              color: Colors.lightBlue,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
